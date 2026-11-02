@@ -88,6 +88,12 @@ namespace Bounds.Contruccion {
 			escena.CambiarEscena("CONSTRUCCION CREAR RIVAL");
 		}
 
+		public void BotonListas() {
+			Predeterminar();
+			ControlEscena escena = ControlEscena.GetInstancia();
+			escena.CambiarEscena("CONSTRUCCION TOP");
+		}
+
 
 		public void Eliminar() {
 			OpcionMazoConstruccion opcion = TraerSeleccionado();

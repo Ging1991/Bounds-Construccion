@@ -31,6 +31,7 @@ namespace Bounds.Contruccion {
 		private List<int> cartasEterno;
 		private List<int> cartasFamilia;
 		private List<int> cartasAntiguos;
+		private List<int> cartasGuerra;
 		private List<int> cartasColeccion = new();
 
 		public void Inicializar() {
@@ -65,6 +66,7 @@ namespace Bounds.Contruccion {
 			cartasEterno = GenerarListaCartasID("ETERNO");
 			cartasFamilia = GenerarListaCartasID("FAMILIA");
 			cartasAntiguos = GenerarListaCartasID("ANTIGUOS");
+			cartasGuerra = GenerarListaCartasID("GUERRA");
 			iniciado = true;
 
 		}
@@ -101,6 +103,8 @@ namespace Bounds.Contruccion {
 					cartasColeccion.AddRange(cartasFamilia);
 				if (controladorColecciones.valores["ANTIGUOS"])
 					cartasColeccion.AddRange(cartasAntiguos);
+				if (controladorColecciones.valores["GUERRA"])
+					cartasColeccion.AddRange(cartasGuerra);
 			}
 
 			foreach (LineaRecetaConstruccion carta in FindAnyObjectByType<Recetario>().GetCartas()) {
